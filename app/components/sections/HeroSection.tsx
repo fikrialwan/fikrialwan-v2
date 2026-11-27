@@ -3,6 +3,8 @@ import { Button } from '../ui/Button';
 const contactInfo = {
   email: 'fikrialwanr@gmail.com',
   phone: '089516269950',
+  // Same number in international format (0 → 62)
+  whatsapp: 'https://wa.me/6289516269950',
   location: 'Jakarta, Indonesia',
   linkedin: 'https://www.linkedin.com/in/fikri-alwan/',
   github: 'https://github.com/fikrialwan',
@@ -73,7 +75,13 @@ export function HeroSection() {
             <a className="hover:text-ink" href={`mailto:${contactInfo.email}`}>
               {contactInfo.email}
             </a>
-            <a className="hover:text-ink" href={`tel:${contactInfo.phone}`}>
+            <a
+              className="hover:text-ink"
+              href={contactInfo.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp, ${contactInfo.phone}`}
+            >
               {contactInfo.phone}
             </a>
           </p>

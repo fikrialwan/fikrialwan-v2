@@ -21,6 +21,17 @@ function core(): SakugaFX | undefined {
   return fx;
 }
 
+/** A tab landing: wedges above, a puff on the side it came from, speed lines behind it. */
+export function land(el: HTMLElement, dir: number) {
+  const fx = core();
+  if (!fx) return;
+  const c = fx.at(el);
+  fx.ticks(c.x, c.y - c.h / 2 - 12, { dir: -Math.PI / 2, n: 3, r: 4, len: 15, fan: 0.5, life: 0.5 });
+  fx.puff(c.x - dir * (c.w / 2 + 12), c.y - 6, { size: 9, n: 4, vx: -dir * 20, vy: -12, life: 0.7 });
+  fx.later(90, () => fx.puff(c.x - dir * (c.w / 2 + 20), c.y + 14, { size: 6, n: 3, vx: -dir * 14, life: 0.55 }));
+  fx.lines(c.x - (dir * c.w) / 2, c.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 34, spread: 10 });
+}
+
 /** The big hit: crystals, four smoke puffs and ドン! above the element. */
 export function impact(el: HTMLElement) {
   const fx = core();

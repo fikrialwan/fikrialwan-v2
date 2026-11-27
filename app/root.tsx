@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -34,6 +35,7 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: "Product Engineer with 5 years in web and mobile, building with Go, React, Next.js, and Flutter. Based in Jakarta, Indonesia." },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
   { name: "apple-mobile-web-app-title", content: "Fikri Alwan Ramadhan" },
+  { name: "theme-color", content: "#2ec4b6" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:site", content: "@fikrialwan" },
   { name: "twitter:title", content: "Fikri Alwan Ramadhan — Product Engineer" },
@@ -66,6 +68,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  // Production only: a service worker in dev would serve stale modules.
+  useEffect(() => {
+    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
+  }, []);
+
   return <Outlet />;
 }
 

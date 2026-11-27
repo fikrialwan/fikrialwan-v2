@@ -203,11 +203,34 @@ body {
   }
 }
 
+/* Navbar: one marker slides between the links and overshoots as it lands, like a raised tab. */
+.sk-nav-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2.4px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-pri);
+  pointer-events: none;
+  transition:
+    left 0.38s cubic-bezier(0.3, 1.5, 0.5, 1),
+    width 0.38s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.15s;
+}
+.sk-nav-link {
+  position: relative;
+  background: transparent;
+}
+.sk-nav-link[aria-current] {
+  border-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .sk-btn {
+  .sk-btn,
+  .sk-nav-marker {
     transition: none;
   }
   .sk-btn:hover,
