@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+/* Self-hosted subsets (Latin plus the few Japanese glyphs on the page). OFL licences sit beside the files. */
+@font-face {
+  font-family: "Dela Gothic One";
+  src: url("/fonts/dela-gothic-one.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Maru Gothic";
+  src: url("/fonts/zen-maru-gothic-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Maru Gothic";
+  src: url("/fonts/zen-maru-gothic-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Maru Gothic";
+  src: url("/fonts/zen-maru-gothic-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Zen Maru Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-display: "Dela Gothic One", "Zen Maru Gothic", system-ui, sans-serif;

@@ -1,0 +1,42 @@
+# Fikri Alwan Ramadhan
+
+> Product Engineer based in Jakarta, Indonesia, with 5 years of experience in web and mobile development. Works directly with business users, builds in Go and React / Next.js, and has shipped Flutter mobile apps.
+
+This is the personal website of Fikri Alwan Ramadhan (also written "Fikri Alwan"). Everything on it is on one page: https://fikrialwan.com/
+
+## Contact
+
+- Email: fikrialwanr@gmail.com
+- WhatsApp: https://wa.me/6289516269950
+- LinkedIn: https://www.linkedin.com/in/fikri-alwan/
+- GitHub: https://github.com/fikrialwan
+- Resume (PDF): https://fikrialwan.com/Fikri-Alwan-Ramadhan-Resume.pdf
+
+## Work experience
+
+- **Product Engineer, SUN Energy** (Jun 2026 – present, Jakarta). SUN Energy builds and operates solar plants and EV fleets for commercial and industrial customers. Works on its internal platforms ONE SUN (solar, finance, commercial) and Flash (EV fleet), on contract under PT Shell Infotech. Gathers requirements from Finance, Asset Management, Sales, and Engineering users, builds the features in Go and React / Next.js, and demos each release. Brought inverter data from Huawei FusionSolar and Sungrow for 349 solar plants into one monitoring dashboard. Built a Finance module comparing actual plant revenue with plan, checks in the commercial financial model, a budget simulator for project IRR, a read-only MCP server with 64 tools so staff can ask Claude about company data, route-cycle reports for electric mining trucks, and the team's Claude Code workflow and CI/CD pipeline with nightly end-to-end tests.
+- **Frontend Engineer, Advance Intelligence Group** (Dec 2025 – Jun 2026, Jakarta). Parent company of the Atome financial app. Built five Atomepay mobile features in Flutter (Transfer, PPOB, QRIS Payment, Cash Withdrawal, E-Statement), back-office pages, biometric login, and unit and widget tests with over 90% coverage on the critical flows.
+- **Frontend Developer, Astra International** (Nov 2022 – Nov 2025, Jakarta), on contract under PT Shell Infotech. Led a team of three integrating Emarsys for event-driven marketing, designed front-end architecture with Next.js and React, delivered more than 6 web platforms and over 20 enhancements, added Sentry and Datadog monitoring.
+- **Mobile Developer, PT. Netta Code Indonesia** (Sep 2021 – Oct 2022, Pontianak). Built and published Flutter apps with BLoC.
+- **Mobile Developer, Bersihberes** (Jun 2020 – Jan 2021, Pontianak). Built the Flutter app for a home-maintenance services platform.
+
+## Projects and open source
+
+- [BandungDev](https://bandungdev.com/): event architecture, certificate pages, and the content editor. Source: https://github.com/bandungdevcom/bandungdev.com
+- [GDG Bandung](https://gdgbandung.com/): CMS, URL shortener, and analytics dashboard with React Router v7, BetterAuth, and Drizzle ORM. Source: https://github.com/gdg-bandung/gdgbandung.com
+- [DevFest Bandung 2025](https://devfest.gdgbandung.com/): layout, content, and performance of the Astro site. Source: https://github.com/gdg-bandung/devfest
+- Google I/O Extended Bandung 2025: built the event site with Astro (site now offline).
+
+## Skills
+
+- Languages: TypeScript, JavaScript, Go, Dart, HTML, CSS
+- Frameworks: React, Next.js, React Router / Remix, Astro, AngularJS, Flutter, Echo, Gin
+- State and data: TanStack Query, Redux Toolkit, MobX, BLoC, Jotai, PostgreSQL, Drizzle ORM, REST, GraphQL
+- AI and integrations: MCP servers, Claude Code, Google Sheets and Drive APIs, Zoho CRM, Teamwork, Huawei FusionSolar, Sungrow, Geotab, Emarsys
+- Tools: Docker, GitHub Actions, nginx, Turborepo, Git, Sentry, Datadog, Firebase, Vercel, MSAL
+- UI and testing: Tailwind CSS, shadcn/ui, Ant Design, Vitest, Jest, React Testing Library, Gherkin (BDD), end-to-end testing
+
+## Education
+
+- S.Kom., Computer Software Engineering, Tanjungpura University (2016 – 2022)
+- Bootcamp, Frontend Web Design and Development, Catamyst x Codepolitan (Aug – Oct 2022)

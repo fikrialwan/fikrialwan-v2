@@ -9,44 +9,117 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import "./app.css";
+// Inlined into the page so the first paint does not wait on a second request.
+import styles from "./app.css?inline";
+
+const SITE_URL = "https://fikrialwan.com";
+const TITLE = "Fikri Alwan Ramadhan | Product Engineer in Jakarta, Indonesia";
+const DESCRIPTION =
+  "Fikri Alwan Ramadhan is a Product Engineer in Jakarta, Indonesia with 5 years in web and mobile development. He builds with Go, React, Next.js, and Flutter.";
+const SOCIAL_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap",
-  },
+  // The two fonts the first screen needs; the other weights load when used.
+  { rel: "preload", href: "/fonts/dela-gothic-one.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "preload", href: "/fonts/zen-maru-gothic-500.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "canonical", href: `${SITE_URL}/` },
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-  { rel: "icon", type: "image/png", href: "/favicon-32x32.png", sizes: "32x32" },
   { rel: "icon", type: "image/png", href: "/favicon-96x96.png", sizes: "96x96" },
   { rel: "shortcut icon", href: "/favicon.ico" },
   { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-  { rel: "manifest", href: "/site.webmanifest" }
+  { rel: "manifest", href: "/site.webmanifest" },
 ];
 
+// Structured data: tells search engines and AI assistants who this page is about.
+const person = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: "Fikri Alwan Ramadhan",
+  alternateName: ["Fikri Alwan", "Fikri"],
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/profile.webp`,
+  jobTitle: "Product Engineer",
+  description:
+    "Product engineer with 5 years of experience in web and mobile development, working with Go, React, Next.js, and Flutter.",
+  email: "mailto:fikrialwanr@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+  worksFor: { "@type": "Organization", name: "SUN Energy" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Tanjungpura University" },
+  sameAs: ["https://www.linkedin.com/in/fikri-alwan/", "https://github.com/fikrialwan"],
+  knowsAbout: [
+    "Product engineering",
+    "Web development",
+    "Mobile development",
+    "TypeScript",
+    "JavaScript",
+    "Go",
+    "Dart",
+    "React",
+    "Next.js",
+    "React Router",
+    "Astro",
+    "Flutter",
+    "PostgreSQL",
+    "Model Context Protocol (MCP) servers",
+    "Claude Code",
+    "CI/CD",
+    "End-to-end testing",
+  ],
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Fikri Alwan Ramadhan",
+      inLanguage: "en",
+      publisher: { "@id": person["@id"] },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: `${SITE_URL}/`,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": person["@id"] },
+      dateModified: "2026-11-28",
+    },
+  ],
+};
+
 export const meta: Route.MetaFunction = () => [
-  { title: "Fikri Alwan Ramadhan — Product Engineer" },
-  { name: "description", content: "Product Engineer with 5 years in web and mobile, building with Go, React, Next.js, and Flutter. Based in Jakarta, Indonesia." },
+  { charSet: "utf-8" },
+  { title: TITLE },
+  { name: "description", content: DESCRIPTION },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
+  { name: "author", content: "Fikri Alwan Ramadhan" },
+  { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
   { name: "apple-mobile-web-app-title", content: "Fikri Alwan Ramadhan" },
   { name: "theme-color", content: "#2ec4b6" },
+  { property: "og:type", content: "profile" },
+  { property: "og:site_name", content: "Fikri Alwan Ramadhan" },
+  { property: "og:locale", content: "en_US" },
+  { property: "og:url", content: `${SITE_URL}/` },
+  { property: "og:title", content: TITLE },
+  { property: "og:description", content: DESCRIPTION },
+  { property: "og:image", content: SOCIAL_IMAGE },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:alt", content: "Fikri Alwan Ramadhan, Product Engineer in Jakarta, Indonesia" },
+  { property: "profile:first_name", content: "Fikri Alwan" },
+  { property: "profile:last_name", content: "Ramadhan" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:site", content: "@fikrialwan" },
-  { name: "twitter:title", content: "Fikri Alwan Ramadhan — Product Engineer" },
-  { name: "twitter:description", content: "Product Engineer with 5 years in web and mobile, building with Go, React, Next.js, and Flutter. Based in Jakarta, Indonesia." },
-  { name: "twitter:image", content: "/favicon-96x96.png" },
-  { name: "og:title", content: "Fikri Alwan Ramadhan — Product Engineer" },
-  { name: "og:description", content: "Product Engineer with 5 years in web and mobile, building with Go, React, Next.js, and Flutter. Based in Jakarta, Indonesia." },
-  { name: "og:image", content: "/favicon-96x96.png" },
-  { name: "og:url", content: "https://fikrialwan.com" },
-  { name: "og:type", content: "website" },
-  { charSet: "utf-8" },
+  { name: "twitter:title", content: TITLE },
+  { name: "twitter:description", content: DESCRIPTION },
+  { name: "twitter:image", content: SOCIAL_IMAGE },
+  { "script:ld+json": structuredData },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -55,13 +128,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <Meta />
         <Links />
+        <style dangerouslySetInnerHTML={{ __html: styles }} />
       </head>
       <body>
         {children}
         <ScrollRestoration />
         <Scripts />
-        {/* Sakuga VFX core + button (MIT, vendored). Plain script, not a module. */}
-        <script src="/sakuga/button.js" defer />
       </body>
     </html>
   );
@@ -73,6 +145,23 @@ export default function App() {
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     }
+  }, []);
+
+  // The click effects (Sakuga VFX, MIT, vendored) are decoration: fetch them once the page is
+  // idle so they never compete with the first paint. A plain script, not a module.
+  useEffect(() => {
+    const load = () => {
+      const script = document.createElement("script");
+      script.src = "/sakuga/button.js";
+      script.async = true;
+      document.body.appendChild(script);
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(load, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(load, 1200);
+    return () => clearTimeout(id);
   }, []);
 
   return <Outlet />;

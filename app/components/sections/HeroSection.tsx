@@ -35,6 +35,9 @@ export function HeroSection() {
           <div className="sk-card sk-speedlines overflow-hidden rotate-2 aspect-[4/5]">
             <img
               src="/profile.webp"
+              srcSet="/profile-640.webp 640w, /profile.webp 900w"
+              sizes="(min-width: 768px) 440px, min(360px, 92vw)"
+              fetchPriority="high"
               alt="Portrait of Fikri Alwan Ramadhan"
               width={400}
               height={500}

@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and readable offline after the first visit.
 // Bump VERSION to drop old caches after a deploy that changes non-hashed files.
-const VERSION = 'v1';
+const VERSION = 'v3';
 const CACHE = `fikrialwan-${VERSION}`;
 
 // Module scripts are requested with different headers than the install-time fetch, so a server
@@ -11,7 +11,12 @@ const MATCH = { ignoreVary: true };
 const SHELL = [
   '/',
   '/profile.webp',
+  '/profile-640.webp',
   '/sakuga/button.js',
+  '/fonts/dela-gothic-one.woff2',
+  '/fonts/zen-maru-gothic-500.woff2',
+  '/fonts/zen-maru-gothic-700.woff2',
+  '/fonts/zen-maru-gothic-900.woff2',
   '/favicon.svg',
   '/favicon-96x96.png',
   '/web-app-manifest-192x192.png',
@@ -85,12 +90,6 @@ self.addEventListener('fetch', (event) => {
   // Pages: fresh when online, the cached home page when not.
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, '/'));
-    return;
-  }
-
-  // Google Fonts stylesheets and font files.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(staleWhileRevalidate(request));
     return;
   }
 
