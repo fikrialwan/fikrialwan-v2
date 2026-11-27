@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and readable offline after the first visit.
 // Bump VERSION to drop old caches after a deploy that changes non-hashed files.
-const VERSION = 'v5';
+const VERSION = 'v7';
 const CACHE = `fikrialwan-${VERSION}`;
 
 // Module scripts are requested with different headers than the install-time fetch, so a server
