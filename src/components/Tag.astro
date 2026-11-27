@@ -1,0 +1,9 @@
+---
+interface Props {
+  variant?: 'default' | 'filled';
+}
+
+const { variant = 'default' } = Astro.props;
+---
+
+<span class:list={['sk-chip', variant === 'filled' && 'bg-pri!']}><slot /></span>

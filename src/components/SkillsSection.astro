@@ -1,0 +1,18 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { skillCategories } from '../data/site';
+---
+
+<section aria-labelledby="skills">
+  <SectionHeading id="skills" title="Skills" kana="スキル" />
+  <dl class="border-t-[3.2px] border-ink">
+    {
+      skillCategories.map((category) => (
+        <div class="grid gap-x-10 gap-y-1 md:grid-cols-[210px_1fr] py-4 md:py-5 border-b-[1.5px] border-line">
+          <dt class="font-black">{category.title}</dt>
+          <dd class="leading-relaxed max-w-[68ch]">{category.skills.join(', ')}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

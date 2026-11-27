@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <div id="top" class="min-h-screen font-sans max-w-[1080px] mx-auto px-4 md:px-6 pt-3 md:pt-5 pb-12">
+    <Navbar />
+    <main class="space-y-20 md:space-y-28 [&_section_h2]:scroll-mt-24">
+      <HeroSection />
+      <ExperienceSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <EducationSection />
+      <ContactSection />
+    </main>
+    <div class="mt-20 md:mt-28">
+      <Footer />
+    </div>
+  </div>
+</Layout>

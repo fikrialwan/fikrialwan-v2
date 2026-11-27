@@ -1,7 +1,35 @@
-import { SectionHeading } from '../ui/SectionHeading';
-import { Tag } from '../ui/Tag';
+// All the content on the page lives here, so editing the CV never means touching markup.
 
-interface Experience {
+export const site = {
+  url: 'https://fikrialwan.com',
+  name: 'Fikri Alwan Ramadhan',
+  role: 'Product Engineer',
+  location: 'Jakarta, Indonesia',
+  title: 'Fikri Alwan Ramadhan | Product Engineer in Jakarta, Indonesia',
+  description:
+    'Fikri Alwan Ramadhan is a Product Engineer in Jakarta, Indonesia with 5 years in web and mobile development. He builds with Go, React, Next.js, and Flutter.',
+};
+
+export const contact = {
+  email: 'fikrialwanr@gmail.com',
+  phone: '089516269950',
+  // Same number in international format (0 → 62)
+  whatsapp: 'https://wa.me/6289516269950',
+  linkedin: 'https://www.linkedin.com/in/fikri-alwan/',
+  github: 'https://github.com/fikrialwan',
+  resume: '/Fikri-Alwan-Ramadhan-Resume.pdf',
+};
+
+/** Navbar links; each id is the id of a section heading. */
+export const nav = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export interface Experience {
   company: string;
   role: string;
   period: string;
@@ -12,7 +40,7 @@ interface Experience {
   isCurrent?: boolean;
 }
 
-const experiences: Experience[] = [
+export const experiences: Experience[] = [
   {
     company: 'SUN Energy',
     role: 'Product Engineer',
@@ -86,53 +114,104 @@ const experiences: Experience[] = [
   },
 ];
 
-function ExperienceRow({ experience }: { experience: Experience }) {
-  return (
-    <li className="grid gap-x-10 gap-y-3 md:grid-cols-[210px_1fr] border-t-[3.2px] border-ink pt-6 md:pt-7">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:block">
-        <p className="font-black">{experience.period}</p>
-        <p className="text-mute text-sm md:mt-1">{experience.location}</p>
-        {experience.isCurrent && (
-          <p className="md:mt-3">
-            <Tag variant="filled">Current role</Tag>
-          </p>
-        )}
-      </div>
-
-      <article className="max-w-[68ch]">
-        <h3 className="sk-display text-xl md:text-2xl">{experience.role}</h3>
-        <p className="font-black mt-1 mb-3">{experience.company}</p>
-
-        {experience.description && <p className="text-mute leading-relaxed mb-4">{experience.description}</p>}
-
-        <ul className="space-y-2.5 mb-5">
-          {experience.bullets.map((bullet) => (
-            <li key={bullet} className="relative pl-5 leading-relaxed">
-              <span aria-hidden="true" className="absolute left-0 top-[0.62em] w-2 h-2 rotate-45 bg-acc" />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex gap-2 flex-wrap">
-          {experience.tech.map((tech) => (
-            <Tag key={tech}>{tech}</Tag>
-          ))}
-        </div>
-      </article>
-    </li>
-  );
+export interface Project {
+  name: string;
+  description: string;
+  tech: string[];
+  /** Left out when the site is no longer online */
+  site?: { url: string; host: string };
+  repo?: string;
 }
 
-export function ExperienceSection() {
-  return (
-    <section aria-labelledby="experience">
-      <SectionHeading id="experience" title="Work experience" kana="経歴" />
-      <ol className="space-y-9 md:space-y-12">
-        {experiences.map((exp) => (
-          <ExperienceRow key={exp.company} experience={exp} />
-        ))}
-      </ol>
-    </section>
-  );
+export const projects: Project[] = [
+  {
+    name: 'BandungDev',
+    description: 'Worked on event architecture, certificate pages, and the content editor.',
+    tech: ['Remix', 'Prisma', 'Tailwind CSS'],
+    site: { url: 'https://bandungdev.com/', host: 'bandungdev.com' },
+    repo: 'https://github.com/bandungdevcom/bandungdev.com',
+  },
+  {
+    name: 'GDG Bandung',
+    description: 'Built the CMS, URL shortener, and analytics dashboard.',
+    tech: ['React Router v7', 'BetterAuth', 'Drizzle ORM'],
+    site: { url: 'https://gdgbandung.com/', host: 'gdgbandung.com' },
+    repo: 'https://github.com/gdg-bandung/gdgbandung.com',
+  },
+  {
+    name: 'Google I/O Extended Bandung 2025',
+    description: 'Built the event site with Astro.',
+    tech: ['Astro'],
+  },
+  {
+    name: 'DevFest Bandung 2025',
+    description: 'Worked on layout, content, and performance of the Astro site.',
+    tech: ['Astro'],
+    site: { url: 'https://devfest.gdgbandung.com/', host: 'devfest.gdgbandung.com' },
+    repo: 'https://github.com/gdg-bandung/devfest',
+  },
+];
+
+export interface SkillCategory {
+  title: string;
+  skills: string[];
 }
+
+export const skillCategories: SkillCategory[] = [
+  {
+    title: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Go', 'Dart', 'HTML', 'CSS'],
+  },
+  {
+    title: 'Frameworks',
+    skills: ['React', 'Next.js', 'React Router / Remix', 'Astro', 'AngularJS', 'Flutter', 'Echo', 'Gin'],
+  },
+  {
+    title: 'State & Data',
+    skills: ['TanStack Query', 'Redux Toolkit', 'MobX', 'BLoC', 'Jotai', 'PostgreSQL', 'Drizzle ORM', 'REST', 'GraphQL'],
+  },
+  {
+    title: 'AI & Integrations',
+    skills: [
+      'MCP servers',
+      'Claude Code',
+      'Google Sheets and Drive APIs',
+      'Zoho CRM',
+      'Teamwork',
+      'Huawei FusionSolar',
+      'Sungrow',
+      'Geotab',
+      'Emarsys',
+    ],
+  },
+  {
+    title: 'Tools',
+    skills: ['Docker', 'GitHub Actions', 'nginx', 'Turborepo', 'Git', 'Sentry', 'Datadog', 'Firebase', 'Vercel', 'MSAL'],
+  },
+  {
+    title: 'UI & Testing',
+    skills: [
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Ant Design',
+      'Vitest',
+      'Jest',
+      'React Testing Library',
+      'Gherkin (BDD)',
+      'End-to-end testing',
+    ],
+  },
+];
+
+export const education = [
+  {
+    title: 'S.Kom., Computer Software Engineering',
+    place: 'Tanjungpura University',
+    period: '2016 – 2022',
+  },
+  {
+    title: 'Bootcamp, Frontend Web Design and Development',
+    place: 'Catamyst x Codepolitan',
+    period: 'Aug 2022 – Oct 2022',
+  },
+];

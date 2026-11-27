@@ -1,0 +1,48 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Tag from './Tag.astro';
+import { experiences } from '../data/site';
+---
+
+<section aria-labelledby="experience">
+  <SectionHeading id="experience" title="Work experience" kana="経歴" />
+  <ol class="space-y-9 md:space-y-12">
+    {
+      experiences.map((experience) => (
+        <li class="grid gap-x-10 gap-y-3 md:grid-cols-[210px_1fr] border-t-[3.2px] border-ink pt-6 md:pt-7">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 md:block">
+            <p class="font-black">{experience.period}</p>
+            <p class="text-mute text-sm md:mt-1">{experience.location}</p>
+            {experience.isCurrent && (
+              <p class="md:mt-3">
+                <Tag variant="filled">Current role</Tag>
+              </p>
+            )}
+          </div>
+
+          <article class="max-w-[68ch]">
+            <h3 class="sk-display text-xl md:text-2xl">{experience.role}</h3>
+            <p class="font-black mt-1 mb-3">{experience.company}</p>
+
+            {experience.description && <p class="text-mute leading-relaxed mb-4">{experience.description}</p>}
+
+            <ul class="space-y-2.5 mb-5">
+              {experience.bullets.map((bullet) => (
+                <li class="relative pl-5 leading-relaxed">
+                  <span aria-hidden="true" class="absolute left-0 top-[0.62em] w-2 h-2 rotate-45 bg-acc" />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex gap-2 flex-wrap">
+              {experience.tech.map((tech) => (
+                <Tag>{tech}</Tag>
+              ))}
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>

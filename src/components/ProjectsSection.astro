@@ -1,0 +1,42 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { projects } from '../data/site';
+
+const linkClass = 'font-black text-sm underline decoration-acc decoration-[3px] underline-offset-4 hover:bg-soft';
+---
+
+<section aria-labelledby="projects">
+  <SectionHeading id="projects" title="Projects and open source" kana="作品" />
+  <div class="sk-panels md:grid-cols-2">
+    {
+      projects.map((project) => (
+        <article class="sk-panel p-6 md:p-8 flex flex-col">
+          <h3 class="sk-display text-xl md:text-2xl mb-3">{project.name}</h3>
+          <p class="leading-relaxed mb-2 max-w-[44ch]">{project.description}</p>
+          <p class="text-mute text-sm mb-6">{project.tech.join(', ')}</p>
+          <p class="mt-auto flex flex-wrap gap-x-5 gap-y-2">
+            {project.site && (
+              <a class={linkClass} href={project.site.url} target="_blank" rel="noopener noreferrer" data-fx-pop>
+                {project.site.host}
+              </a>
+            )}
+            {project.repo && (
+              <a class={linkClass} href={project.repo} target="_blank" rel="noopener noreferrer" data-fx-pop>
+                Source on GitHub
+              </a>
+            )}
+            {!project.site && !project.repo && <span class="text-mute text-sm">Event site now offline</span>}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { pop } from '../scripts/fx';
+
+  for (const link of document.querySelectorAll<HTMLElement>('[data-fx-pop]')) {
+    link.addEventListener('click', () => pop(link));
+  }
+</script>

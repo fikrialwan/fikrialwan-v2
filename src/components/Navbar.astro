@@ -1,0 +1,131 @@
+---
+import { nav } from '../data/site';
+---
+
+<nav
+  aria-label="Sections"
+  class="sk-card sticky top-3 z-40 flex items-center gap-3 px-4 py-2 mb-10 md:mb-14 rounded-full!"
+  data-navbar
+>
+  <a href="#top" class="sk-display text-lg no-underline shrink-0">Fikri</a>
+  <!-- One row on every screen: the links scroll sideways on narrow ones -->
+  <ul class="relative flex gap-2 ml-auto overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <li aria-hidden="true" class="sk-nav-marker" style="opacity: 0" data-nav-marker></li>
+    {
+      nav.map((item) => (
+        <li class="shrink-0">
+          <a class="sk-pill sk-nav-link" href={`#${item.id}`} data-nav-link>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  import { land } from '../scripts/fx';
+
+  // How long the marker takes to slide to a link (matches the CSS transition).
+  const SLIDE_MS = 380;
+
+  const navbar = document.querySelector<HTMLElement>('[data-navbar]');
+  const list = navbar?.querySelector('ul');
+  const marker = navbar?.querySelector<HTMLElement>('[data-nav-marker]');
+  const links = [...(navbar?.querySelectorAll<HTMLAnchorElement>('[data-nav-link]') ?? [])];
+
+  if (list && marker && links.length) {
+    let active = -1;
+    // While a click is scrolling the page, leave the marker where the reader put it.
+    let quietUntil = 0;
+    let clickRun = 0;
+
+    /** Index of the section the reader is in: the last heading that has passed under the navbar. -1 above them all. */
+    const currentIndex = () => {
+      let current = -1;
+      links.forEach((link, i) => {
+        const heading = document.getElementById(link.hash.slice(1));
+        if (heading && heading.getBoundingClientRect().top <= 140) current = i;
+      });
+      return current;
+    };
+
+    /** Put the marker under the active link, and keep that link in view when the row scrolls sideways. */
+    const place = () => {
+      const link = links[active];
+      if (!link) {
+        marker.style.opacity = '0';
+        return;
+      }
+      marker.style.left = `${link.offsetLeft}px`;
+      marker.style.width = `${link.offsetWidth}px`;
+      marker.style.opacity = '1';
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    };
+
+    const setActive = (index: number) => {
+      if (index === active) return;
+      active = index;
+      links.forEach((link, i) => {
+        if (i === index) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      place();
+    };
+
+    // Follow the reader as they scroll.
+    let queued = false;
+    const sync = () => {
+      queued = false;
+      if (performance.now() >= quietUntil) setActive(currentIndex());
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(sync);
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', place);
+    // Link widths change once the web font arrives.
+    document.fonts.ready.then(place);
+    sync();
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', () => {
+        const direction = index >= active ? 1 : -1;
+        const run = ++clickRun;
+        quietUntil = performance.now() + 1500;
+        setActive(index);
+
+        // The effects are drawn at a spot on the page, and the navbar rides along while the page
+        // scrolls to the section. So wait for the marker to arrive and the page to come to rest,
+        // then land them on the link. A newer click cancels an older wait.
+        const started = performance.now();
+        let lastY = window.scrollY;
+        let stillSince = started;
+        const wait = () => {
+          if (run !== clickRun) return;
+          const now = performance.now();
+          if (window.scrollY !== lastY) {
+            lastY = window.scrollY;
+            stillSince = now;
+          }
+          const slid = now - started >= SLIDE_MS;
+          const atRest = now - stillSince >= 120;
+          if ((slid && atRest) || now - started > 4000) {
+            land(link, direction);
+            quietUntil = now + 150;
+            return;
+          }
+          requestAnimationFrame(wait);
+        };
+        requestAnimationFrame(wait);
+      });
+    });
+  }
+</script>

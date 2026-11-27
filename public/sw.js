@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and readable offline after the first visit.
 // Bump VERSION to drop old caches after a deploy that changes non-hashed files.
-const VERSION = 'v3';
+const VERSION = 'v5';
 const CACHE = `fikrialwan-${VERSION}`;
 
 // Module scripts are requested with different headers than the install-time fetch, so a server
@@ -29,10 +29,23 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       await cache.addAll(SHELL);
-      // Cache the CSS and JS the home page references, whatever their hashes are in this build.
+      // Cache the scripts the home page references, whatever their hashes are in this build,
+      // and the shared chunks those scripts import (which the HTML does not mention).
       const html = await (await cache.match('/', MATCH)).text();
-      const assets = [...new Set(html.match(/\/assets\/[^"'\s)]+/g) || [])];
-      await Promise.all(assets.map((url) => cache.add(url).catch(() => undefined)));
+      const scripts = [...new Set(html.match(/\/_astro\/[^"'\s)]+/g) || [])];
+      const chunks = new Set();
+      await Promise.all(
+        scripts.map(async (url) => {
+          try {
+            await cache.add(url);
+            const source = await (await cache.match(url, MATCH)).text();
+            for (const [, file] of source.matchAll(/["']\.\/([^"']+\.js)["']/g)) chunks.add(`/_astro/${file}`);
+          } catch {
+            // A missing file must not stop the install.
+          }
+        }),
+      );
+      await Promise.all([...chunks].map((url) => cache.add(url).catch(() => undefined)));
       await self.skipWaiting();
     })(),
   );
@@ -96,7 +109,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Hashed build files never change, so the cached copy is always right.
-  if (url.pathname.startsWith('/assets/')) {
+  if (url.pathname.startsWith('/_astro/')) {
     event.respondWith(cacheFirst(request));
     return;
   }

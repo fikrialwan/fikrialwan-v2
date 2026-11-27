@@ -1,0 +1,143 @@
+---
+import '../styles/app.css';
+import { contact, site } from '../data/site';
+
+interface Props {
+  /** Pages other than the home page: their own title, and kept out of search results. */
+  title?: string;
+  noindex?: boolean;
+}
+
+const { title = site.title, noindex = false } = Astro.props;
+const socialImage = `${site.url}/og-image.png`;
+
+// Structured data: tells search engines and AI assistants who this page is about.
+const person = {
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: site.name,
+  alternateName: ['Fikri Alwan', 'Fikri'],
+  url: `${site.url}/`,
+  image: `${site.url}/profile.webp`,
+  jobTitle: site.role,
+  description:
+    'Product engineer with 5 years of experience in web and mobile development, working with Go, React, Next.js, and Flutter.',
+  email: `mailto:${contact.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+  worksFor: { '@type': 'Organization', name: 'SUN Energy' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tanjungpura University' },
+  sameAs: [contact.linkedin, contact.github],
+  knowsAbout: [
+    'Product engineering',
+    'Web development',
+    'Mobile development',
+    'TypeScript',
+    'JavaScript',
+    'Go',
+    'Dart',
+    'React',
+    'Next.js',
+    'React Router',
+    'Astro',
+    'Flutter',
+    'PostgreSQL',
+    'Model Context Protocol (MCP) servers',
+    'Claude Code',
+    'CI/CD',
+    'End-to-end testing',
+  ],
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      inLanguage: 'en',
+      publisher: { '@id': person['@id'] },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#profile`,
+      url: `${site.url}/`,
+      name: site.title,
+      description: site.description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site.url}/#website` },
+      mainEntity: { '@id': person['@id'] },
+      dateModified: '2026-11-28',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <meta name="theme-color" content="#2ec4b6" />
+    {!noindex && <link rel="canonical" href={`${site.url}/`} />}
+
+    <!-- Link previews: Facebook, WhatsApp, LinkedIn, X -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role} in ${site.location}`} />
+    <meta property="profile:first_name" content="Fikri Alwan" />
+    <meta property="profile:last_name" content="Ramadhan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@fikrialwan" />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <!-- The two fonts the first screen needs; the other weights load when used. -->
+    <link rel="preload" href="/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zen-maru-gothic-500.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />}
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Production only: a service worker in dev would serve stale modules.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      }
+
+      // The click effects (Sakuga VFX, MIT, vendored) are decoration: fetch them once the page is
+      // idle so they never compete with the first paint. A plain script, not a module.
+      const loadEffects = () => {
+        const script = document.createElement('script');
+        script.src = '/sakuga/button.js';
+        script.async = true;
+        document.body.appendChild(script);
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(loadEffects, { timeout: 3000 });
+      else setTimeout(loadEffects, 1200);
+    </script>
+  </body>
+</html>

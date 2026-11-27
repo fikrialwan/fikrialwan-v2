@@ -1,0 +1,21 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { education } from '../data/site';
+---
+
+<section aria-labelledby="education">
+  <SectionHeading id="education" title="Education and certifications" kana="学歴" />
+  <ul class="border-t-[3.2px] border-ink">
+    {
+      education.map((item) => (
+        <li class="grid gap-x-10 gap-y-1 md:grid-cols-[210px_1fr] py-4 md:py-5 border-b-[1.5px] border-line">
+          <p class="font-black">{item.period}</p>
+          <div>
+            <h3 class="font-black">{item.title}</h3>
+            <p class="text-mute">{item.place}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
