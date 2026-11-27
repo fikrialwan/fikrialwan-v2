@@ -1,74 +1,71 @@
-interface TechCategory {
+import { SectionHeading } from '../ui/SectionHeading';
+
+interface SkillCategory {
   title: string;
-  techs: string[];
+  skills: string[];
 }
 
-const techCategories: TechCategory[] = [
+const skillCategories: SkillCategory[] = [
   {
-    title: 'LANGUAGES & FRAMEWORKS',
-    techs: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Flutter', 'Astro'],
+    title: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Go', 'Dart', 'HTML', 'CSS'],
   },
   {
-    title: 'STATE & LOGIC',
-    techs: ['Redux Toolkit', 'MobX', 'BLoC', 'Jotai'],
+    title: 'Frameworks',
+    skills: ['React', 'Next.js', 'React Router / Remix', 'Astro', 'AngularJS', 'Flutter', 'Echo', 'Gin'],
   },
   {
-    title: 'BACKEND & INTEGRATION',
-    techs: ['REST APIs', 'GraphQL', 'Emarsys', 'Drizzle ORM'],
+    title: 'State & Data',
+    skills: ['TanStack Query', 'Redux Toolkit', 'MobX', 'BLoC', 'Jotai', 'PostgreSQL', 'Drizzle ORM', 'REST', 'GraphQL'],
   },
   {
-    title: 'TOOLS & INFRA',
-    techs: ['Docker', 'Git', 'Sentry', 'Vercel'],
+    title: 'AI & Integrations',
+    skills: [
+      'MCP servers',
+      'Claude Code',
+      'Google Sheets and Drive APIs',
+      'Zoho CRM',
+      'Teamwork',
+      'Huawei FusionSolar',
+      'Sungrow',
+      'Geotab',
+      'Emarsys',
+    ],
+  },
+  {
+    title: 'Tools',
+    skills: ['Docker', 'GitHub Actions', 'nginx', 'Turborepo', 'Git', 'Sentry', 'Datadog', 'Firebase', 'Vercel', 'MSAL'],
+  },
+  {
+    title: 'UI & Testing',
+    skills: [
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Ant Design',
+      'Vitest',
+      'Jest',
+      'React Testing Library',
+      'Gherkin (BDD)',
+      'End-to-end testing',
+    ],
   },
 ];
 
-function LayersIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF2D55" className="w-5 h-5 md:w-6 md:h-6">
-      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-    </svg>
-  );
-}
-
 export function TechnologiesSection() {
   return (
-    <section className="bg-white border-b-[3px] border-black">
-      {/* Header */}
-      <div className="flex items-center gap-3 md:gap-4 bg-gray border-b-[3px] border-black px-4 md:px-8 py-4 md:py-6">
-        <div className="w-8 md:w-12 h-8 md:h-12 flex items-center justify-center">
-          <LayersIcon />
-        </div>
-        <h2 className="text-sm md:text-base tracking-tight font-medium text-dark">
-          TECHNOLOGIES
-        </h2>
-      </div>
-
-      {/* Tech Grid */}
-      <div className="bg-bg-dark p-4 md:p-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-          {techCategories.map((category) => (
-            <div
-              key={category.title}
-              className="bg-white border-[3px] border-black p-4 md:p-6"
-              style={{ boxShadow: '4px 4px 0 var(--color-black)' }}
-            >
-              <h3 className="text-xs md:text-sm font-medium text-primary mb-3">
-                {category.title}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {category.techs.map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-bg-light border border-black px-2 py-0.5 text-xs"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section aria-labelledby="skills">
+      <SectionHeading id="skills" title="Skills" kana="スキル" />
+      <dl className="border-t-[3.2px] border-ink">
+        {skillCategories.map((category) => (
+          <div
+            key={category.title}
+            className="grid gap-x-10 gap-y-1 md:grid-cols-[210px_1fr] py-4 md:py-5 border-b-[1.5px] border-line"
+          >
+            <dt className="font-black">{category.title}</dt>
+            <dd className="leading-relaxed max-w-[68ch]">{category.skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

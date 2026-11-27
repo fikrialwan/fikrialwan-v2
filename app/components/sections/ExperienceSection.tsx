@@ -1,137 +1,138 @@
+import { SectionHeading } from '../ui/SectionHeading';
 import { Tag } from '../ui/Tag';
 
 interface Experience {
   company: string;
   role: string;
   period: string;
-  description: string;
-  details: string;
+  location: string;
+  description?: string;
+  bullets: string[];
   tech: string[];
   isCurrent?: boolean;
 }
 
 const experiences: Experience[] = [
   {
-    company: 'ADVANCE INTELLIGENCE GROUP',
-    role: 'FRONTEND ENGINEER',
-    period: 'Dec 2025 – Present',
-    description: 'Technology company specializing in AI-driven financial services. Parent company of Atome financial application.',
-    details: 'Developed Atomepay mobile application and supporting back-office web platforms. Implemented 5 core financial features: Transfer, PPOB, QRIS Payment, Cash Withdrawal, and E-Statement.',
-    tech: ['FLUTTER', 'DART', 'FINTECH', 'BIOMETRIC'],
+    company: 'SUN Energy',
+    role: 'Product Engineer',
+    period: 'Jun 2026 – Present',
+    location: 'Jakarta, Indonesia',
+    description:
+      'SUN Energy builds and operates solar plants and EV fleets for commercial and industrial customers. I work on its internal platforms ONE SUN (solar, finance, commercial) and Flash (EV fleet), on contract under PT Shell Infotech.',
+    bullets: [
+      'Gathered requirements from Finance, Asset Management, Sales, and Engineering users, built the features in Go and React / Next.js, and demoed each release to them.',
+      'Brought inverter data from Huawei FusionSolar and Sungrow for 349 solar plants into one monitoring dashboard, where Asset Management sees which plants lose energy to soiling, shading, or inverter derating and which need a maintenance ticket.',
+      "Built the Finance module that compares each plant's actual revenue with its plan and tracks the recovery plan for every shortfall, so Finance sees which plants are behind target and what is being done about it.",
+      "Added checks to the commercial financial model that compare a new project's assumed energy yield with nearby operating plants, plus a budget simulator that shows the effect of up to three spending options on project IRR.",
+      'Built a read-only MCP server with 64 tools so staff can ask Claude about solar, finance, and project data instead of opening each module.',
+      'On Flash, built route-cycle reports for electric mining trucks from Geotab and SANY GPS data, so operations can see where each haul cycle loses time.',
+      "Set up the team's Claude Code workflow and the CI/CD pipeline with nightly end-to-end tests, so regressions show up the next morning instead of during a user demo.",
+    ],
+    tech: ['Go', 'React', 'Next.js', 'MCP', 'Claude Code', 'CI/CD'],
     isCurrent: true,
   },
   {
-    company: 'PT. SHELL INFOTECH',
-    role: 'FRONTEND DEVELOPER',
+    company: 'Advance Intelligence Group',
+    role: 'Frontend Engineer',
+    period: 'Dec 2025 – Jun 2026',
+    location: 'Jakarta, Indonesia',
+    description:
+      'Parent company of the Atome financial app. I worked on the Atomepay mobile app and its back-office web platforms.',
+    bullets: [
+      'Built five Atomepay mobile features in Flutter: Transfer, PPOB, QRIS Payment, Cash Withdrawal, E-Statement.',
+      'Built back-office pages for Top-up, PPOB, QRIS, Cash Withdrawal, and Suspicious Transactions.',
+      'Started unit and widget testing in the project and reached over 90% coverage on the critical flows.',
+      'Added biometric login, secure transaction flows, and accessibility IDs for automated testing.',
+    ],
+    tech: ['Flutter', 'Dart', 'Fintech', 'Biometric', 'Testing'],
+  },
+  {
+    company: 'Astra International',
+    role: 'Frontend Developer',
     period: 'Nov 2022 – Nov 2025',
-    description: 'IT consulting firm headquartered in Singapore. Developed Sales Operations applications for Astra International.',
-    details: 'Led 3-member engineering team. Architected and integrated Emarsys for personalized marketing automation. Built 6+ production-ready web platforms and contributed 20+ enhancements to existing systems.',
-    tech: ['NEXT.JS', 'REACT', 'EMARSYS', 'SENTRY'],
+    location: 'Jakarta, Indonesia',
+    description:
+      "Worked on Astra International's Sales Operations applications, on contract under PT Shell Infotech.",
+    bullets: [
+      'Led a team of three to integrate Emarsys into customer-facing systems for personalized, event-driven marketing campaigns.',
+      'Designed the front-end architecture for new projects with Next.js and React.',
+      'Delivered more than 6 web platforms to production and over 20 enhancements to existing systems.',
+      "Added Sentry and Datadog for monitoring and issue tracking, and wrote Dockerfiles for the DevSecOps team's deployment pipelines.",
+      'Integrated REST APIs with TanStack Query and built shared UI with Tailwind CSS, SCSS, and Ant Design.',
+      'Ran internal workshops on Next.js and Emarsys integration.',
+    ],
+    tech: ['Next.js', 'React', 'Emarsys', 'TanStack Query', 'Sentry', 'Datadog', 'Docker'],
   },
   {
-    company: 'PT. NETTA CODE INDONESIA',
-    role: 'MOBILE DEVELOPER',
-    period: 'Sept 2021 – Oct 2022',
-    description: 'IT Services and Consulting company. Built cross-platform mobile applications from Figma designs using Flutter and BLOC state management.',
-    details: 'Published apps to Google Play Store.',
-    tech: ['FLUTTER', 'BLOC', 'REST APIS'],
+    company: 'PT. Netta Code Indonesia',
+    role: 'Mobile Developer',
+    period: 'Sep 2021 – Oct 2022',
+    location: 'Pontianak, Indonesia',
+    bullets: [
+      'Built Flutter apps from Figma designs, connected them to REST APIs with BLoC, published them to Google Play, and maintained them after release.',
+    ],
+    tech: ['Flutter', 'BLoC', 'REST APIs'],
   },
   {
-    company: 'BERSIHBERES',
-    role: 'MOBILE DEVELOPER',
-    period: 'June 2020 – Jan 2021',
-    description: 'Home maintenance services platform in Indonesia. Built mobile apps for cleaning, maintenance, renovation, and laundry services.',
-    details: 'Published and maintained apps on Google Play Store.',
-    tech: ['FLUTTER', 'BLOC', 'PLAY STORE'],
+    company: 'Bersihberes',
+    role: 'Mobile Developer',
+    period: 'Jun 2020 – Jan 2021',
+    location: 'Pontianak, Indonesia',
+    bullets: [
+      'Built the Flutter app for a home-maintenance services platform from Figma designs, connected it to REST APIs with BLoC, and published it to Google Play.',
+    ],
+    tech: ['Flutter', 'BLoC', 'Google Play'],
   },
 ];
 
-function WorkIcon() {
+function ExperienceRow({ experience }: { experience: Experience }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 27 27" fill="#FF2D55" className="w-5 h-5 md:w-6 md:h-6">
-      <path d="M13.5 27c-3.45 0-6.45625-1.14375-9.01875-3.43125-2.5625-2.2875-4.03125-5.14375-4.40625-8.56875l3.075 0c0.35 2.6 1.50625 4.75 3.46875 6.45 1.9625 1.7 4.25625 2.55 6.88125 2.55 2.925 0 5.40625-1.01875 7.44375-3.05625 2.0375-2.0375 3.05625-4.51875 3.05625-7.44375 0-2.925-1.01875-5.40625-3.05625-7.44375-2.0375-2.0375-4.51875-3.05625-7.44375-3.05625-1.725 0-3.3375 0.4-4.8375 1.2-1.5 0.8-2.7625 1.9-3.7875 3.3l4.125 0 0 3-9 0 0-9 3 0 0 3.525c1.275-1.6 2.83125-2.8375 4.66875-3.7125 1.8375-0.875 3.78125-1.3125 5.83125-1.3125 1.875 0 3.63125 0.35625 5.26875 1.06875 1.6375 0.7125 3.0625 1.675 4.275 2.8875 1.2125 1.2125 2.175 2.6375 2.8875 4.275 0.7125 1.6375 1.06875 3.39375 1.06875 5.26875 0 1.875-0.35625 3.63125-1.06875 5.26875-0.7125 1.6375-1.675 3.0625-2.8875 4.275-1.2125 1.2125-2.6375 2.175-4.275 2.8875-1.6375 0.7125-3.39375 1.06875-5.26875 1.06875l0 0m4.2-7.2l-5.7-5.7 0-8.1 3 0 0 6.9 4.8 4.8-2.1 2.1 0 0" />
-    </svg>
-  );
-}
-
-function ExperienceCard({ experience, index }: { experience: Experience; index: number }) {
-  return (
-    <div
-      className="bg-white border-[3px] border-black p-4 md:p-8 relative"
-      style={{ boxShadow: '6px 6px 0 var(--color-black)' }}
-    >
-      {/* Timeline dot */}
-      <div
-        className={`hidden md:block absolute w-6 h-6 rounded-full border-[3px] border-black -left-12 top-12 ${
-          experience.isCurrent ? 'bg-primary' : 'bg-white'
-        }`}
-      />
-
-      <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4 md:mb-6">
-        <div className="space-y-2">
-          <h3 className="text-sm md:text-base font-medium text-dark">{experience.company}</h3>
-          <Tag variant="default">{experience.role}</Tag>
-        </div>
-        <div
-          className="bg-white border-2 border-black px-3 md:px-4 py-1 md:py-2"
-          style={{
-            boxShadow: experience.isCurrent
-              ? '4px 4px 0 var(--color-primary)'
-              : '4px 4px 0 var(--color-black)'
-          }}
-        >
-          <span
-            className={`text-xs md:text-sm font-medium ${
-              experience.isCurrent ? 'text-primary' : 'text-dark'
-            }`}
-          >
-            {experience.period}
-          </span>
-        </div>
+    <li className="grid gap-x-10 gap-y-3 md:grid-cols-[210px_1fr] border-t-[3.2px] border-ink pt-6 md:pt-7">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:block">
+        <p className="font-black">{experience.period}</p>
+        <p className="text-mute text-sm md:mt-1">{experience.location}</p>
+        {experience.isCurrent && (
+          <p className="md:mt-3">
+            <Tag variant="filled">Current role</Tag>
+          </p>
+        )}
       </div>
 
-      <p className="text-muted text-xs md:text-sm mb-3 md:mb-4">
-        {experience.description}
-      </p>
+      <article className="max-w-[68ch]">
+        <h3 className="sk-display text-xl md:text-2xl">{experience.role}</h3>
+        <p className="font-black mt-1 mb-3">{experience.company}</p>
 
-      <p className="text-dark text-sm md:text-base leading-relaxed mb-4 md:mb-6 max-w-full md:max-w-2xl">
-        {experience.details}
-      </p>
+        {experience.description && <p className="text-mute leading-relaxed mb-4">{experience.description}</p>}
 
-      <div className="flex gap-2 flex-wrap">
-        {experience.tech.map((tech) => (
-          <Tag key={tech}>{tech}</Tag>
-        ))}
-      </div>
-    </div>
+        <ul className="space-y-2.5 mb-5">
+          {experience.bullets.map((bullet) => (
+            <li key={bullet} className="relative pl-5 leading-relaxed">
+              <span aria-hidden="true" className="absolute left-0 top-[0.62em] w-2 h-2 rotate-45 bg-acc" />
+              {bullet}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex gap-2 flex-wrap">
+          {experience.tech.map((tech) => (
+            <Tag key={tech}>{tech}</Tag>
+          ))}
+        </div>
+      </article>
+    </li>
   );
 }
 
 export function ExperienceSection() {
   return (
-    <section className="bg-white border-b-[3px] border-black">
-      {/* Header */}
-      <div className="flex items-center gap-3 md:gap-4 bg-gray border-b-[3px] border-black px-4 md:px-8 py-4 md:py-6">
-        <div className="w-8 md:w-12 h-8 md:h-12 flex items-center justify-center">
-          <WorkIcon />
-        </div>
-        <h2 className="text-sm md:text-base tracking-tight font-medium text-dark">WORK EXPERIENCE</h2>
-      </div>
-
-      {/* Timeline */}
-      <div className="flex flex-col md:flex-row">
-        {/* Timeline line */}
-        <div className="hidden md:flex w-26.5 relative justify-center">
-          <div className="w-0.75 bg-black h-full" />
-        </div>
-
-        {/* Cards */}
-        <div className="flex-1 bg-bg-light p-4 md:p-16 space-y-6 md:space-y-12 md:border-l-[3px] border-black">
-          {experiences.map((exp, index) => (
-            <ExperienceCard key={exp.company} experience={exp} index={index} />
-          ))}
-        </div>
-      </div>
+    <section aria-labelledby="experience">
+      <SectionHeading id="experience" title="Work experience" kana="経歴" />
+      <ol className="space-y-9 md:space-y-12">
+        {experiences.map((exp) => (
+          <ExperienceRow key={exp.company} experience={exp} />
+        ))}
+      </ol>
     </section>
   );
 }

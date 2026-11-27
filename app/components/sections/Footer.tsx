@@ -5,10 +5,21 @@ const footerInfo = {
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t-[3px] border-black px-4 md:px-8 py-4 md:py-6">
-        <p className="text-muted text-xs md:text-sm mb-1 text-center">
-          © {footerInfo.year} {footerInfo.name}. All rights reserved.
-        </p>
+    <footer className="text-mute text-sm text-center">
+      <p>
+        © {footerInfo.year} {footerInfo.name}. All rights reserved.
+      </p>
+      <p className="mt-1">
+        Design reference and effects:{' '}
+        <a className="font-bold text-ink" href="https://sakuga-vfx.vercel.app/gallery/" target="_blank" rel="noopener noreferrer">
+          Sakuga VFX
+        </a>{' '}
+        by Justin Finkelman (
+        <a href="https://github.com/finktheartist/sakuga-vfx" target="_blank" rel="noopener noreferrer">
+          MIT
+        </a>
+        ).
+      </p>
     </footer>
   );
 }
